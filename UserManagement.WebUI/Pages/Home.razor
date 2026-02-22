@@ -1,0 +1,191 @@
+﻿@page "/"
+
+<PageTitle>صفحه اصلی | مدیریت کاربران</PageTitle>
+
+<div class="container mt-5" dir="rtl">
+    <!-- هدر خوش‌آمدگویی با گرادینت زیبا -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="bg-gradient-primary text-white p-5 rounded-4 shadow-lg">
+                <h1 class="display-4 fw-bold mb-3">
+                    <i class="bi bi-stars me-2"></i>
+                    به سیستم مدیریت کاربران خوش آمدید
+                </h1>
+                <p class="lead fs-4 mb-4">
+                    با این سیستم می‌توانید کاربران خود را به راحتی مدیریت کنید
+                </p>
+                <a href="/users" class="btn btn-light btn-lg px-4 py-3 rounded-pill shadow-sm">
+                    <i class="bi bi-people-fill me-2"></i>
+                    مشاهده لیست کاربران
+                    <i class="bi bi-arrow-left-circle-fill ms-2"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- کارت‌های آمار و اطلاعات -->
+    <div class="row mb-4 g-4">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body text-center p-4">
+                    <div class="bg-primary bg-opacity-10 rounded-circle d-inline-flex p-3 mb-3">
+                        <i class="bi bi-people-fill text-primary fs-1"></i>
+                    </div>
+                    <h5 class="card-title fw-bold">مدیریت کاربران</h5>
+                    <p class="card-text text-muted">ایجاد، ویرایش و حذف کاربران با قابلیت جستجو</p>
+                    <a href="/users" class="btn btn-outline-primary rounded-pill px-4">
+                        مشاهده <i class="bi bi-arrow-left me-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body text-center p-4">
+                    <div class="bg-success bg-opacity-10 rounded-circle d-inline-flex p-3 mb-3">
+                        <i class="bi bi-search-heart text-success fs-1"></i>
+                    </div>
+                    <h5 class="card-title fw-bold">جستجوی پیشرفته</h5>
+                    <p class="card-text text-muted">جستجوی کاربران بر اساس نام، ایمیل و شماره تلفن</p>
+                    <a href="/users" class="btn btn-outline-success rounded-pill px-4">
+                        جستجو <i class="bi bi-arrow-left me-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body text-center p-4">
+                    <div class="bg-warning bg-opacity-10 rounded-circle d-inline-flex p-3 mb-3">
+                        <i class="bi bi-database text-warning fs-1"></i>
+                    </div>
+                    <h5 class="card-title fw-bold">ذخیره‌سازی امن</h5>
+                    <p class="card-text text-muted">اطلاعات کاربران در دیتابیس SQL با امنیت بالا</p>
+                    <a href="/users" class="btn btn-outline-warning rounded-pill px-4">
+                        اطلاعات <i class="bi bi-arrow-left me-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- بخش ویژگی‌های سیستم -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card border-0 shadow-lg">
+                <div class="card-body p-5">
+                    <h3 class="card-title text-center mb-4 fw-bold">
+                        <i class="bi bi-gear-wide-connected me-2"></i>
+                        ویژگی‌های سیستم
+                    </h3>
+
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-start">
+                                <div class="bg-info bg-opacity-10 rounded p-3 me-3">
+                                    <i class="bi bi-plus-circle-fill text-info fs-3"></i>
+                                </div>
+                                <div>
+                                    <h5 class="fw-bold">افزودن کاربر</h5>
+                                    <p class="text-muted">ثبت اطلاعات جدید کاربران با اعتبارسنجی کامل</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-start">
+                                <div class="bg-warning bg-opacity-10 rounded p-3 me-3">
+                                    <i class="bi bi-pencil-fill text-warning fs-3"></i>
+                                </div>
+                                <div>
+                                    <h5 class="fw-bold">ویرایش اطلاعات</h5>
+                                    <p class="text-muted">به‌روزرسانی اطلاعات کاربران در هر زمان</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-start">
+                                <div class="bg-danger bg-opacity-10 rounded p-3 me-3">
+                                    <i class="bi bi-trash-fill text-danger fs-3"></i>
+                                </div>
+                                <div>
+                                    <h5 class="fw-bold">حذف منطقی</h5>
+                                    <p class="text-muted">امکان بازیابی اطلاعات پس از حذف</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-start">
+                                <div class="bg-success bg-opacity-10 rounded p-3 me-3">
+                                    <i class="bi bi-search text-success fs-3"></i>
+                                </div>
+                                <div>
+                                    <h5 class="fw-bold">جستجوی سریع</h5>
+                                    <p class="text-muted">پیدا کردن کاربران با چند کلید ساده</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- فوتر ساده -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <hr class="mb-4">
+            <div class="d-flex justify-content-between align-items-center text-muted">
+                <small>
+                    <i class="bi bi-c-circle me-1"></i>
+                    ۲۰۲۶ - تمامی حقوق محفوظ است
+                </small>
+                <small>
+                    <i class="bi bi-dot"></i>
+                    سیستم مدیریت کاربران
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .bg-gradient-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .rounded-4 {
+        border-radius: 1rem !important;
+    }
+
+    .bg-opacity-10 {
+        --bs-bg-opacity: 0.1;
+    }
+
+    .transition-all {
+        transition: all 0.3s ease;
+    }
+
+    .card {
+        transition: transform 0.3s ease;
+    }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+    .btn-light {
+        background-color: rgba(255,255,255,0.9);
+        border: none;
+        color: #667eea;
+    }
+
+        .btn-light:hover {
+            background-color: white;
+            transform: scale(1.05);
+        }
+</style>

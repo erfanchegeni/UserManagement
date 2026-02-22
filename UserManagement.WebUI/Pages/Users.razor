@@ -1,0 +1,255 @@
+﻿@page "/users"
+@using UserManagement.WebUI.Models
+@using UserManagement.WebUI.Services
+@inject UserService UserService
+@inject NavigationManager Navigation
+@inject IJSRuntime JSRuntime
+
+
+
+
+<div class="container-fluid mt-4">
+    <!-- Header Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h2 class="fw-bold text-dark mb-1">
+                        <i class="bi bi-people-fill text-primary me-2"></i>
+                        لیست کاربران
+                    </h2>
+                    <p class="text-muted mb-0">مدیریت و مشاهده اطلاعات کاربران</p>
+                </div>
+                <a href="/users/create" class="btn  btn-secondary">
+                    <i class="bi bi-plus-circle"></i> افزودن کاربر جدید
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search & Filters Card -->
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body p-3">
+            <div class="row g-3">
+                <div class="col-md-8">
+                    <div class="input-group input-group-lg">
+                        <span class="input-group-text bg-white border-end-0">
+                            <i class="bi bi-search text-muted"></i>
+                        </span>
+                        <input type="text" 
+                               @bind="searchKeyword" 
+                               @bind:event="oninput"
+                               class="form-control border-start-0" 
+                               placeholder="جستجو بر اساس نام، ایمیل یا شماره تماس..." />
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <button class="btn btn-primary w-100 h-100" @onclick="Search">
+                        <i class="bi bi-search me-2"></i>
+                        جستجو
+                    </button>
+                </div>
+                <div class="col-md-2">
+                    <button class="btn btn-outline-secondary w-100 h-100" @onclick="LoadUsers">
+                        <i class="bi bi-arrow-clockwise me-2"></i>
+                        نمایش همه
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading State -->
+    @if (isLoading)
+    {
+        <div class="text-center py-5">
+            <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="text-muted mt-3">در حال بارگذاری اطلاعات...</p>
+        </div>
+    }
+    else if (users == null || !users.Any())
+    {
+        <!-- Empty State -->
+        <div class="card shadow-sm border-0">
+            <div class="card-body text-center py-5">
+                <i class="bi bi-inbox display-1 text-muted mb-3"></i>
+                <h4 class="text-muted">هیچ کاربری یافت نشد</h4>
+                <p class="text-muted">برای شروع، اولین کاربر خود را اضافه کنید</p>
+                <a href="/users/create" class="btn btn-primary">
+                    <i class="bi bi-plus-circle"></i> افزودن کاربر جدید
+                </a>
+            </div>
+        </div>
+    }
+    else
+    {
+        <!-- Users Count Badge -->
+        <div class="mb-3">
+            <span class="badge bg-primary fs-6">
+                <i class="bi bi-people me-1"></i>
+                تعداد کاربران: @users.Count
+            </span>
+        </div>
+
+        <!-- Users Table Card -->
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover table-striped mb-0">
+                        <thead class="table-dark">
+                            <tr>
+                                <th class="ps-4">#</th>
+                                <th>
+                                    <i class="bi bi-person-fill me-1"></i>
+                                    نام کامل
+                                </th>
+                                <th>
+                                    <i class="bi bi-envelope-fill me-1"></i>
+                                    ایمیل
+                                </th>
+                                <th>
+                                    <i class="bi bi-telephone-fill me-1"></i>
+                                    شماره تماس
+                                </th>
+                                <th>
+                                    <i class="bi bi-calendar-event-fill me-1"></i>
+                                    تاریخ تولد
+                                </th>
+                                <th>
+                                    <i class="bi bi-geo-alt-fill me-1"></i>
+                                    محل تولد
+                                </th>
+                                <th class="text-center">عملیات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (int i = 0; i < users.Count; i++)
+                            {
+                                var user = users[i];
+                                <tr class="align-middle">
+                                    <td class="ps-4 fw-semibold text-muted">@(i + 1)</td>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="bg-primary bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center me-2"
+                                                 style="width: 40px; height: 40px;">
+                                                <span class="text-primary fw-bold">
+                                                    @user.FullName?[0].ToString().ToUpper()
+                                                </span>
+                                            </div>
+                                            <span class="fw-semibold">@user.FullName</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        @if (!string.IsNullOrEmpty(user.Email))
+                                        {
+                                            <a href="mailto:@user.Email" class="text-decoration-none">
+                                                <i class="bi bi-envelope me-1 text-muted"></i>
+                                                @user.Email
+                                            </a>
+                                        }
+                                    </td>
+                                    <td>
+                                        @if (!string.IsNullOrEmpty(user.PhoneNumber))
+                                        {
+                                            <span dir="ltr">@user.PhoneNumber</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        @if (user.DateOfBirth.HasValue)
+                                        {
+                                            <span class="badge bg-light text-dark border">
+                                                <i class="bi bi-calendar3 me-1"></i>
+                                                @user.DateOfBirth.Value.ToString("yyyy/MM/dd")
+                                            </span>
+                                        }
+                                    </td>
+                                    <td>@user.PlaceOfBirth</td>
+                                    <td>
+                                        <div class="d-flex gap-2 justify-content-center">
+                                            <button class="btn btn-sm btn-info text-white" 
+                                                    @onclick="() => ViewUser(user.Id)"
+                                                    title="جزئیات">
+                                                <i class="bi bi-eye-fill"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-warning" 
+                                                    @onclick="() => EditUser(user.Id)"
+                                                    title="ویرایش">
+                                                <i class="bi bi-pencil-fill"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-danger" 
+                                                    @onclick="() => DeleteUser(user.Id)"
+                                                    title="حذف">
+                                                <i class="bi bi-trash-fill"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@code {
+    private List<UserDto> users = new();
+    private string searchKeyword = "";
+    private bool isLoading = false;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadUsers();
+    }
+
+    private async Task LoadUsers()
+    {
+        isLoading = true;
+        users = await UserService.GetAllUsersAsync();
+        isLoading = false;
+    }
+
+    private async Task Search()
+    {
+        if (string.IsNullOrWhiteSpace(searchKeyword))
+        {
+            await LoadUsers();
+        }
+        else
+        {
+            isLoading = true;
+            users = await UserService.SearchUsersAsync(searchKeyword);
+            isLoading = false;
+        }
+    }
+
+    private void EditUser(Guid id)
+    {
+        Navigation.NavigateTo($"/users/edit/{id}");
+    }
+
+    private void ViewUser(Guid id)
+    {
+        Navigation.NavigateTo($"/users/userdetails/{id}");
+    }
+
+    private async Task DeleteUser(Guid id)
+    {
+        var confirmed = await JSRuntime.InvokeAsync<bool>("confirm", "آیا از حذف این کاربر مطمئن هستید؟");
+        if (confirmed)
+        {
+            var result = await UserService.DeleteUserAsync(id);
+            if (result)
+            {
+                await LoadUsers();
+            }
+            else
+            {
+                await JSRuntime.InvokeVoidAsync("alert", "خطا در حذف کاربر");
+            }
+        }
+    }
+}

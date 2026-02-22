@@ -1,0 +1,235 @@
+﻿@page "/users/userdetails/{id:guid}"
+@using UserManagement.WebUI.Models
+@using UserManagement.WebUI.Services
+@inject UserService UserService
+@inject NavigationManager Navigation
+
+
+
+<h3>جزئیات کاربر</h3>
+
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-7">
+            @if (user == null)
+            {
+                <!-- Loading State -->
+                <div class="text-center py-5">
+                    <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="text-muted mt-3">در حال بارگذاری اطلاعات...</p>
+                </div>
+            }
+            else
+            {
+                <!-- Profile Card -->
+                <div class="card shadow-lg border-0">
+                    <!-- Header with Avatar -->
+                    <div class="card-header bg-primary bg-gradient text-white text-center py-4">
+                        <div class="mb-3">
+                            <div class="bg-white rounded-circle d-inline-flex align-items-center justify-content-center"
+                                 style="width: 100px; height: 100px;">
+                                <span class="text-primary fw-bold display-4">
+                                    @user.FullName?[0].ToString().ToUpper()
+                                </span>
+                            </div>
+                        </div>
+                        <h2 class="fw-bold mb-1">@user.FullName</h2>
+                        <p class="mb-0 opacity-75">اطلاعات کاربر</p>
+                    </div>
+
+                    <div class="card-body p-4 p-md-5">
+                        <!-- Email -->
+                        @if (!string.IsNullOrEmpty(user.Email))
+                        {
+                            <div class="mb-4">
+                                <div class="d-flex align-items-start">
+                                    <div class="flex-shrink-0">
+                                        <div class="bg-primary bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center"
+                                             style="width: 45px; height: 45px;">
+                                            <i class="bi bi-envelope-fill text-primary fs-5"></i>
+                                        </div>
+                                    </div>
+                                    <div class="flex-grow-1 ms-3">
+                                        <label class="form-label text-muted small mb-1">ایمیل</label>
+                                        <div class="fw-semibold text-dark">
+                                            <a href="mailto:@user.Email" class="text-decoration-none text-primary">
+                                                @user.Email
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+
+                        <!-- Phone Number -->
+                        @if (!string.IsNullOrEmpty(user.PhoneNumber))
+                        {
+                            <div class="mb-4">
+                                <div class="d-flex align-items-start">
+                                    <div class="flex-shrink-0">
+                                        <div class="bg-success bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center"
+                                             style="width: 45px; height: 45px;">
+                                            <i class="bi bi-telephone-fill text-success fs-5"></i>
+                                        </div>
+                                    </div>
+                                    <div class="flex-grow-1 ms-3">
+                                        <label class="form-label text-muted small mb-1">شماره تماس</label>
+                                        <div class="fw-semibold text-dark" dir="ltr">
+                                            @user.PhoneNumber
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+
+                        <!-- Date of Birth -->
+                        @if (user.DateOfBirth.HasValue)
+                        {
+                            <div class="mb-4">
+                                <div class="d-flex align-items-start">
+                                    <div class="flex-shrink-0">
+                                        <div class="bg-info bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center"
+                                             style="width: 45px; height: 45px;">
+                                            <i class="bi bi-calendar-event-fill text-info fs-5"></i>
+                                        </div>
+                                    </div>
+                                    <div class="flex-grow-1 ms-3">
+                                        <label class="form-label text-muted small mb-1">تاریخ تولد</label>
+                                        <div class="fw-semibold text-dark">
+                                            @user.DateOfBirth.Value.ToString("yyyy/MM/dd")
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+
+                        <!-- Place of Birth -->
+                        @if (!string.IsNullOrEmpty(user.PlaceOfBirth))
+                        {
+                            <div class="mb-4">
+                                <div class="d-flex align-items-start">
+                                    <div class="flex-shrink-0">
+                                        <div class="bg-warning bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center"
+                                             style="width: 45px; height: 45px;">
+                                            <i class="bi bi-geo-alt-fill text-warning fs-5"></i>
+                                        </div>
+                                    </div>
+                                    <div class="flex-grow-1 ms-3">
+                                        <label class="form-label text-muted small mb-1">محل تولد</label>
+                                        <div class="fw-semibold text-dark">
+                                            @user.PlaceOfBirth
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+
+                        <!-- Address -->
+                        @if (!string.IsNullOrEmpty(user.Address))
+                        {
+                            <div class="mb-4">
+                                <div class="d-flex align-items-start">
+                                    <div class="flex-shrink-0">
+                                        <div class="bg-danger bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center"
+                                             style="width: 45px; height: 45px;">
+                                            <i class="bi bi-house-door-fill text-danger fs-5"></i>
+                                        </div>
+                                    </div>
+                                    <div class="flex-grow-1 ms-3">
+                                        <label class="form-label text-muted small mb-1">آدرس</label>
+                                        <div class="fw-semibold text-dark">
+                                            @user.Address
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+
+                        <!-- Created At -->
+                        <div class="mb-4">
+                            <div class="d-flex align-items-start">
+                                <div class="flex-shrink-0">
+                                    <div class="bg-secondary bg-opacity-10 rounded-circle d-flex align-items-center justify-content-center"
+                                         style="width: 45px; height: 45px;">
+                                        <i class="bi bi-clock-history text-secondary fs-5"></i>
+                                    </div>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Footer with Actions -->
+                    <div class="card-footer bg-light py-3 px-4">
+                        <div class="d-flex gap-2 justify-content-end">
+                            <button class="btn btn-secondary ms-2" @onclick="GoBack">
+                                بازگشت
+                            </button>
+                            <button class="btn btn-warning" @onclick="EditUser">
+                                ویرایش
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <div class="card shadow-sm border-0">
+                            <div class="card-body">
+                                <h6 class="card-subtitle mb-3 text-muted">
+                                    <i class="bi bi-graph-up me-2"></i>
+                                    اطلاعات سریع
+                                </h6>
+                                <div class="row g-3">
+                                    <div class="col-6">
+                                        <div class="p-3 bg-primary bg-opacity-10 rounded text-center">
+                                            <i class="bi bi-person-badge text-primary fs-4 d-block mb-2"></i>
+                                            <small class="text-muted d-block">شناسه کاربری</small>
+                                            <span class="text-primary fw-semibold small">@user.Id.ToString().Substring(0, 8)...</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="p-3 bg-success bg-opacity-10 rounded text-center">
+                                            <i class="bi bi-check-circle text-success fs-4 d-block mb-2"></i>
+                                            <small class="text-muted d-block">وضعیت</small>
+                                            <span class="text-success fw-semibold small">فعال</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    public Guid Id { get; set; }
+
+    private UserDto? user;
+
+    protected override async Task OnInitializedAsync()
+    {
+        user = await UserService.GetUserByIdAsync(Id);
+    }
+
+
+    private void EditUser()
+    {
+        Navigation.NavigateTo($"/users/edit/{user.Id}");
+    }
+
+    private void GoBack()
+    {
+        Navigation.NavigateTo("/users");
+    }
+}

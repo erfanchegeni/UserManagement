@@ -1,0 +1,187 @@
+﻿@page "/users/edit/{id:guid}"
+@using UserManagement.WebUI.Models
+@using UserManagement.WebUI.Services
+@inject UserService UserService
+@inject NavigationManager Navigation
+@inject IJSRuntime JSRuntime
+
+
+
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-7">
+            @if (user == null)
+            {
+                <!-- Loading State -->
+                <div class="text-center py-5">
+                    <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="text-muted mt-3">در حال بارگذاری اطلاعات...</p>
+                </div>
+            }
+            else
+            {
+                <!-- Header -->
+                <div class="text-center mb-4">
+                    <div class="bg-warning bg-gradient rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                         style="width: 80px; height: 80px;">
+                        <i class="bi bi-pencil-fill text-white" style="font-size: 2.5rem;"></i>
+                    </div>
+                    <h2 class="fw-bold text-dark mb-2">ویرایش کاربر</h2>
+                    <p class="text-muted">اطلاعات کاربر را ویرایش و بروزرسانی کنید</p>
+                </div>
+
+                <!-- Form Card -->
+                <div class="card shadow-lg border-0">
+                    <div class="card-body p-4 p-md-5">
+                        <EditForm Model="@user" OnValidSubmit="HandleUpdate">
+                            <DataAnnotationsValidator />
+
+                            <input type="hidden" @bind="user.Id" />
+
+                            <!-- Full Name -->
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold">
+                                    <i class="bi bi-person-fill me-1 text-primary"></i>
+                                    نام کامل <span class="text-danger">*</span>
+                                </label>
+                                <InputText @bind-Value="user.FullName"
+                                           class="form-control form-control-lg"
+                                           placeholder="مثال: علی احمدی" />
+                                <ValidationMessage For="@(() => user.FullName)"
+                                                   class="text-danger small mt-1" />
+                            </div>
+
+                            <!-- Email & Phone Row -->
+                            <div class="row">
+                                <div class="col-md-6 mb-4">
+                                    <label class="form-label fw-semibold">
+                                        <i class="bi bi-envelope-fill me-1 text-primary"></i>
+                                        ایمیل
+                                    </label>
+                                    <InputText @bind-Value="user.Email"
+                                               class="form-control"
+                                               type="email"
+                                               placeholder="example@email.com" />
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <label class="form-label fw-semibold">
+                                        <i class="bi bi-telephone-fill me-1 text-primary"></i>
+                                        شماره تماس
+                                    </label>
+                                    <InputText @bind-Value="user.PhoneNumber"
+                                               class="form-control"
+                                               placeholder="09123456789" />
+                                </div>
+                            </div>
+
+                            <!-- Date of Birth & Place of Birth Row -->
+                            <div class="row">
+                                <div class="col-md-6 mb-4">
+                                    <label class="form-label fw-semibold">
+                                        <i class="bi bi-calendar-event-fill me-1 text-primary"></i>
+                                        تاریخ تولد
+                                    </label>
+                                    <InputDate @bind-Value="user.DateOfBirth"
+                                               class="form-control" />
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <label class="form-label fw-semibold">
+                                        <i class="bi bi-geo-alt-fill me-1 text-primary"></i>
+                                        محل تولد
+                                    </label>
+                                    <InputText @bind-Value="user.PlaceOfBirth"
+                                               class="form-control"
+                                               placeholder="مثال: تهران" />
+                                </div>
+                            </div>
+
+                            <!-- Address -->
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold">
+                                    <i class="bi bi-house-door-fill me-1 text-primary"></i>
+                                    آدرس
+                                </label>
+                                <InputTextArea @bind-Value="user.Address"
+                                               class="form-control"
+                                               rows="3"
+                                               placeholder="آدرس کامل را وارد کنید..." />
+                            </div>
+
+                            <!-- Buttons -->
+                            <div class="d-flex gap-3 justify-content-end mt-5 pt-3 border-top">
+                                <button type="button"
+                                        class="btn btn-outline-secondary px-4"
+                                        @onclick="Cancel">
+                                    <i class="bi bi-x-circle me-2"></i>
+                                    انصراف
+                                </button>
+                                <button type="submit"
+                                        class="btn btn-warning btn-lg px-5">
+                                    <i class="bi bi-arrow-clockwise me-2"></i>
+                                    بروزرسانی
+                                </button>
+                            </div>
+                        </EditForm>
+                    </div>
+                </div>
+
+                <!-- Back Link -->
+                <div class="text-center mt-3">
+                    <a href="/users" class="text-decoration-none">
+                        <i class="bi bi-arrow-right me-1"></i>
+                        بازگشت به لیست کاربران
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    public Guid Id { get; set; }
+
+    private UpdateUserDto? user;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var userData = await UserService.GetUserByIdAsync(Id);
+        if (userData != null)
+        {
+            user = new UpdateUserDto
+            {
+                Id = userData.Id,
+                FullName = userData.FullName,
+                Email = userData.Email,
+                PhoneNumber = userData.PhoneNumber,
+                DateOfBirth = userData.DateOfBirth,
+                PlaceOfBirth = userData.PlaceOfBirth,
+                Address = userData.Address
+            };
+        }
+    }
+
+    private async Task HandleUpdate()
+    {
+        if (user != null)
+        {
+            var result = await UserService.UpdateUserAsync(user);
+            if (result)
+            {
+                Navigation.NavigateTo("/users");
+            }
+            else
+            {
+                await JSRuntime.InvokeVoidAsync("alert", "خطا در بروزرسانی کاربر");
+            }
+        }
+    }
+
+    private void Cancel()
+    {
+        Navigation.NavigateTo("/users");
+    }
+}

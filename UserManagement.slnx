@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="UserManagement.API/UserManagement.API.csproj" />
+  <Project Path="UserManagement.Application/UserManagement.Application.csproj" />
+  <Project Path="UserManagement.Domain/UserManagement.Domain.csproj" />
+  <Project Path="UserManagement.Infrastructure/UserManagement.Infrastructure.csproj" />
+  <Project Path="UserManagement.WebUI/UserManagement.WebUI.csproj" Id="36ef8ef4-22bd-4e32-8fa2-d9ac8d40fbaf" />
+</Solution>
